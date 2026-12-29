@@ -9,3 +9,7 @@ CHUNK_OVERLAP = 10
 SKIP_DIRS = {"node_modules", "dist", "build", "vendor", ".venv"}
 SKIP_NAMES = {"package-lock.json", "yarn.lock", "poetry.lock", "pnpm-lock.yaml"}
 SKIP_SUFFIXES = (".min.js", ".min.css", ".map", ".svg")
+QDRANT_DIR = "data/qdrant"
+COLLECTION = "chunks"
+EMBED_MODEL = "jinaai/jina-embeddings-v2-base-code"
+VECTOR_SIZE = 768
