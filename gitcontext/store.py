@@ -17,10 +17,13 @@ def to_sparse(e):
 client = QdrantClient(path=config.QDRANT_DIR)
 atexit.register(client.close)
 
-def repo_filter(repo_id):
-    return models.Filter(must=[models.FieldCondition(
-        key="repo_id", match=models.MatchValue(value=repo_id))])
-
+def repo_filter(repo_id, kind=None):
+    must = [models.FieldCondition(
+        key="repo_id", match=models.MatchValue(value=repo_id))]
+    if kind:
+        must.append(models.FieldCondition(
+            key="kind", match=models.MatchValue(value=kind)))
+    return models.Filter(must=must)
 
 def index_chunks(repo_id, chunks):
     if not client.collection_exists(config.COLLECTION):
@@ -50,16 +53,24 @@ def index_chunks(repo_id, chunks):
         client.upsert(config.COLLECTION, points=points)
         print(f"Indexed {i + len(batch)}/{len(chunks)}")
 
-def search(repo_id, question, limit=5):
+def weight(path):
+    if config.LOW_PRIORITY_DIRS.intersection(path.split("/")):
+        return config.LOW_PRIORITY_WEIGHT
+    return 1.0
+
+
+def search(repo_id, question, limit=5, kind="code"):
     dense = embed([question])[0]
     sparse = to_sparse(next(iter(bm25.query_embed(question))))
-    flt = repo_filter(repo_id)
-    return client.query_points(
+    flt = repo_filter(repo_id, kind=kind)
+    hits = client.query_points(
         config.COLLECTION,
         prefetch=[
-            models.Prefetch(query=dense, using="dense", filter=flt, limit=20),
-            models.Prefetch(query=sparse, using="bm25", filter=flt, limit=20),
+            models.Prefetch(query=dense, using="dense", filter=flt, limit=40),
+            models.Prefetch(query=sparse, using="bm25", filter=flt, limit=40),
         ],
         query=models.FusionQuery(fusion=models.Fusion.RRF),
-        limit=limit,
+        limit=40,  # get extra results, then re-rank
     ).points
+    hits.sort(key=lambda h: h.score * weight(h.payload["path"]), reverse=True)
+    return hits[:limit]
