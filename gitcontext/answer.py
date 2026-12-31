@@ -1,3 +1,4 @@
+import os
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types
@@ -5,8 +6,8 @@ from google.genai import types
 from .config import LLM_MODEL
 from .store import search
 
-load_dotenv()
-client = genai.Client()  # reads GEMINI_API_KEY
+load_dotenv(override=True)  # .env wins over Windows variables
+client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
 
 RULES = """Answer questions about a code repository using only the context.
 Cite sources as [path:start-end].

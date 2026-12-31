@@ -13,4 +13,4 @@ QDRANT_DIR = "data/qdrant"
 COLLECTION = "chunks"
 EMBED_MODEL = "jinaai/jina-embeddings-v2-base-code"
 VECTOR_SIZE = 768
-LLM_MODEL = "gemini-3.8-flash"
+LLM_MODEL = "gemini-3.5-flash-lite"
