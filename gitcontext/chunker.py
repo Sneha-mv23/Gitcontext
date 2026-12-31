@@ -10,6 +10,8 @@ class Chunk:
     start_line: int
     end_line: int
     text: str
+    kind: str = "code"
+    commit: str = ""
 
 
 def chunk_file(repo_id: str, path: str, text: str) -> list[Chunk]:
