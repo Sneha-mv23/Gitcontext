@@ -14,7 +14,7 @@ bm25 = SparseTextEmbedding("Qdrant/bm25")
 def to_sparse(e):
     return models.SparseVector(indices=e.indices.tolist(), values=e.values.tolist())
 
-client = QdrantClient(path=config.QDRANT_DIR)
+client = QdrantClient(path=config.QDRANT_DIR, force_disable_check_same_thread=True)
 atexit.register(client.close)
 
 def repo_filter(repo_id, kind=None):
