@@ -1,15 +1,17 @@
 import json
 import time
+import sys
 from pathlib import Path
 
 from gitcontext.store import search
 
-questions = json.loads(Path("eval/questions.json").read_text(encoding="utf-8"))
+repo_id, question_file = sys.argv[1], sys.argv[2]
+questions = json.loads(Path(question_file).read_text(encoding="utf-8"))
 found = 0
 start = time.perf_counter()
 
 for item in questions:
-    paths = [hit.payload["path"] for hit in search("pallets__click", item["question"])]
+    paths = [hit.payload["path"] for hit in search(repo_id, item["question"])]
     ok = item["file"] in paths
     found += ok
     print("PASS" if ok else "MISS", item["question"])

@@ -1,0 +1,12 @@
+[
+  {"question": "How are sessions stored in cookies?", "file": "src/flask/sessions.py"},
+  {"question": "How is an HTML template rendered?", "file": "src/flask/templating.py"},
+  {"question": "How are settings loaded from an environment variable?", "file": "src/flask/config.py"},
+  {"question": "How does the flask command find the application?", "file": "src/flask/cli.py"},
+  {"question": "How are objects converted to JSON?", "file": "src/flask/json/provider.py"},
+  {"question": "How can requests be sent in tests without a server?", "file": "src/flask/testing.py"},
+  {"question": "How do class-based views handle GET and POST?", "file": "src/flask/views.py"},
+  {"question": "How is a blueprint registered on an app?", "file": "src/flask/sansio/blueprints.py"},
+  {"question": "How is a file safely served from a folder?", "file": "src/flask/helpers.py"},
+  {"question": "How is the application context pushed and popped?", "file": "src/flask/ctx.py"}
+]
