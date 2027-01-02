@@ -17,3 +17,4 @@ LLM_MODEL = "gemini-3.5-flash-lite"
 LOW_PRIORITY_DIRS = {"tests", "docs", "examples"}
 LOW_PRIORITY_WEIGHT = 0.5
 MAX_COMMITS = 500
+MAX_UNIT_LINES = 120   # larger functions get split
